@@ -1,35 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import ListeMusique from './composants/ListeMusique';
+import FormulaireMusique from './composants/FormulaireMusique'; // Importez le nouveau formulaire
+import './App.css'; // Si vous utilisez des styles
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Nous utilisons un état pour forcer le rafraîchissement de la liste
+  const [rafraichir, setRafraichir] = useState(false);
+
+  const handleMusiqueCreee = () => {
+    // Cette fonction sera appelée par le formulaire.
+    // On change l'état pour que la liste se mette à jour.
+    setRafraichir(prev => !prev);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <header className="app-entete">
+        <h1>Mon Application de Musique</h1>
+      </header>
+      <main className="app-contenu">
+        <FormulaireMusique onMusiqueCreee={handleMusiqueCreee} /> {/* Affichez le formulaire */}
+        <hr /> {/* Séparateur visuel */}
+        <ListeMusique rafraichir={rafraichir} /> {/* Passez l'état de rafraîchissement à la liste */}
+      </main>
+      <footer className="app-pied-de-page">
+        <p>© 2025 Mon App Musique</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;
